@@ -9,3 +9,7 @@
 # its affiliates is strictly prohibited.
 #
 """Module contains high-level APIs for robotics applications."""
+
+from .wbc.whole_body_controller import WholeBodyController
+
+__all__ = ["WholeBodyController"]
