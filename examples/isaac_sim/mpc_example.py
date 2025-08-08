@@ -234,11 +234,18 @@ def main():
     retract_cfg = mpc.rollout_fn.dynamics_model.retract_config.clone().unsqueeze(0)
     joint_names = mpc.rollout_fn.joint_names
 
+    # 解算
     state = mpc.rollout_fn.compute_kinematics(
         JointState.from_position(retract_cfg, joint_names=joint_names)
     )
+
+    # 获取当前状态
     current_state = JointState.from_position(retract_cfg, joint_names=joint_names)
+
+    # 
     retract_pose = Pose(state.ee_pos_seq, quaternion=state.ee_quat_seq)
+
+    # 获取全局的轨迹？
     goal = Goal(
         current_state=current_state,
         goal_state=JointState.from_position(retract_cfg, joint_names=joint_names),
@@ -246,8 +253,12 @@ def main():
     )
 
     goal_buffer = mpc.setup_solve_single(goal, 1)
+
+    # MPC优化全局内容
     mpc.update_goal(goal_buffer)
     mpc_result = mpc.step(current_state, max_attempts=2)
+
+
 
     usd_help.load_stage(my_world.stage)
     init_world = False

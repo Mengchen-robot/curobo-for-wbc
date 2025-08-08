@@ -337,6 +337,12 @@ class CudaRobotModel(CudaRobotModelConfig):
     Currently dof is created only for links that we need to compute kinematics. E.g., for robots
     with many serial chains, add all links of the robot to get the correct dof. This is not an
     issue if you are loading collision spheres as that will cover the full geometry of the robot.
+
+    从一个URDF加载基本运动学与：func:~CudaRobotModelConfig.from basic URDF "
+    检查：ref:‘tut robot configuration’详细了解如何也创建一个机器人的几何表示。
+    目前，dof仅为需要计算运动学的链接创建。
+    例如，对于具有多个串联链的机器人，将机器人的所有连杆相加以获得正确的自由度。
+    如果你正在加载碰撞球体，这不是一个问题，因为这将覆盖机器人的整个几何形状。
     """
 
     def __init__(self, config: CudaRobotModelConfig):
